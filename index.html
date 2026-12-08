@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8dce8">
+<title>A Little World Made for You ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+:root{--pink:#f4c9d9;--rose:#c75f86;--ink:#593d49;--paper:#fffaf7;--soft:#fbeaf0;--line:#e8c9d5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:#f9e8ee;background-image:radial-gradient(#e9b9cb 1px,transparent 1px);background-size:19px 19px}
+button,input,textarea{font:inherit}.hidden{display:none!important}
+#lock{min-height:100svh;display:grid;place-items:center;padding:22px;background:linear-gradient(135deg,#f9e6ee,#f5d2e0 55%,#fceff3)}
+.lock-card{width:min(440px,100%);text-align:center;padding:36px 27px;background:rgba(255,250,247,.94);border:1px solid white;border-radius:28px;box-shadow:0 18px 55px #9b587322;position:relative}
+.lock-card:before,.lock-card:after{content:'✿';position:absolute;color:#d58aa7;font-size:25px}.lock-card:before{top:15px;left:18px}.lock-card:after{bottom:15px;right:18px}
+.lock-art{font-size:64px;margin:12px}.eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:10px;color:#b77991}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}h1{font-size:clamp(35px,8vw,52px);line-height:1.08;margin:10px 0;color:#a84f75}h2{font-size:clamp(28px,5vw,40px);margin:0 0 12px;color:#a84f75}p{line-height:1.75}
+.sub{color:#8d6878;font-size:14px}.pass-input{width:100%;padding:15px;border:1px solid var(--line);border-radius:13px;background:#fff;text-align:center;letter-spacing:5px;margin:16px 0 10px;outline:none}.pass-input:focus{border-color:var(--rose);box-shadow:0 0 0 3px #c75f8620}
+.btn{border:0;border-radius:999px;background:var(--rose);color:white;padding:13px 22px;cursor:pointer;box-shadow:0 6px 15px #c75f8630;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}.btn.light{background:#f4dce6;color:#99516f;box-shadow:none}.error{color:#b63e69;font-size:13px;min-height:20px}
+#site{max-width:1050px;margin:auto;padding:22px 18px 70px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 2px 20px}.brand{font-family:'Playfair Display';font-size:21px;color:#a84f75}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a{color:#8f5c72;text-decoration:none;font-size:12px;padding:8px 10px;border-radius:30px}.nav a:hover{background:#fff8}
+.hero{position:relative;overflow:hidden;text-align:center;padding:75px 20px 65px;border-radius:28px;background:linear-gradient(135deg,#fff8f5dd,#f5dce8ee);border:1px solid white;box-shadow:0 12px 35px #99546d15}
+.hero:before{content:'♡';position:absolute;font-size:160px;color:#e7b7c9;opacity:.22;left:4%;top:-20px}.hero:after{content:'✿';position:absolute;font-size:120px;color:#d99bb4;opacity:.24;right:4%;bottom:-25px}
+.hero h1{font-size:clamp(42px,8vw,76px);max-width:780px;margin:15px auto}.hero p{max-width:560px;margin:0 auto 20px;color:#876779}.hero .date{font-size:12px;letter-spacing:2px;color:#b36b89}
+.tape{position:absolute;width:90px;height:25px;background:#e9b8ca99;transform:rotate(-12deg);top:12px;left:calc(50% - 45px)}
+.section{margin:34px 0;padding:30px;background:#fffaf7ed;border:1px solid #fff;border-radius:22px;box-shadow:0 9px 25px #89516a12;position:relative}
+.section:before{content:' ';position:absolute;top:-7px;left:40px;width:80px;height:15px;background:#e9b8ca99;transform:rotate(-3deg)}
+.center{text-align:center}.muted{color:#987789}.countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0}.timebox{background:#f9e6ed;border:1px dashed #d9a8bb;border-radius:14px;padding:13px 18px;min-width:75px}.timebox b{display:block;font:26px 'Playfair Display';color:#a84f75}.timebox span{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#956d7e}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.polaroid{background:white;padding:10px 10px 16px;box-shadow:0 5px 15px #77465a18;transform:rotate(var(--r));transition:.2s}.polaroid:hover{transform:rotate(0) translateY(-4px)}.photo{width:100%;aspect-ratio:1/1;background:linear-gradient(135deg,#f4d8e3,#fff1f4);display:grid;place-items:center;overflow:hidden;color:#b17b91;font-size:35px}.photo img{width:100%;height:100%;object-fit:cover}.caption{text-align:center;font-family:'Playfair Display';padding-top:10px;font-size:15px}.upload-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+input[type=file]{max-width:100%;font-size:12px;color:#8c6878}
+.letter{max-width:700px;margin:auto;background:#fff4f1;border:1px solid #f0d9d7;padding:28px;border-radius:8px;box-shadow:inset 0 0 35px #e9c5c21c;font-family:'Playfair Display';font-size:17px;line-height:1.9;white-space:pre-line}
+.reason-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.reason{border:1px dashed #dba9bd;background:#fff2f6;border-radius:16px;min-height:125px;padding:17px;cursor:pointer;color:#a14e73}.reason .heart{font-size:28px;display:block;margin-bottom:8px}.reason small{display:block;color:#9a7585}
+.songbox{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;background:#f9e8ef;border-radius:18px;padding:20px}.disc{width:74px;height:74px;border-radius:50%;background:repeating-radial-gradient(circle,#6b4b5b 0 3px,#302631 4px 6px);display:grid;place-items:center;color:#f9dbe7;font-size:25px;animation:spin 7s linear infinite;animation-play-state:paused}.disc.playing{animation-play-state:running}@keyframes spin{to{transform:rotate(360deg)}}
+.footer{text-align:center;color:#a77b8e;font-size:12px;padding:30px}.heart-float{position:fixed;bottom:-30px;pointer-events:none;animation:float 5s linear forwards;z-index:10}@keyframes float{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.reason-grid{grid-template-columns:repeat(2,1fr)}.section{padding:23px 17px}.topbar{align-items:flex-start;flex-direction:column}.nav{gap:2px}.nav a{padding:7px}}
+@media(max-width:390px){.grid{gap:10px}.reason-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<section id="lock">
+ <div class="lock-card">
+  <div class="eyebrow">a little surprise awaits</div>
+  <div class="lock-art">🎀💌</div>
+  <h1>For My Baby</h1>
+  <p class="sub">A tiny world filled with our memories, little moments, and all the love I have for you.</p>
+  <p class="sub">Enter our secret passcode to unlock it ♡</p>
+  <form id="unlockForm">
+   <input class="pass-input" id="passcode" type="password" inputmode="numeric" placeholder="• • • • • • • •" maxlength="20" autocomplete="off" aria-label="Passcode">
+   <button class="btn" type="submit">Unlock My Heart ♡</button>
+  </form>
+  <div class="error" id="error" aria-live="polite"></div>
+  <div class="eyebrow">made with love, just for you</div>
+ </div>
+</section>
+<main id="site" class="hidden">
+ <header class="topbar"><div class="brand">♡ our little scrapbook</div><nav class="nav"><a href="#story">Our Story</a><a href="#memories">Memories</a><a href="#letter">Love Letter</a><a href="#reasons">Why You</a><a href="#song">Our Song</a></nav></header>
+ <section class="hero">
+  <div class="tape"></div><div class="date">DECEMBER 12, 2026 · ONE YEAR OF US</div>
+  <h1>Happy 1st Anniversary,<br>Baby Debbie ♡</h1>
+  <p>One year down, forever to go. This little corner of the internet is just for you — a scrapbook of us and a reminder that you are so loved.</p>
+  <div style="font-size:28px">୨୧ ♡ ୨୧</div>
+ </section>
+ <section class="section center" id="story">
+  <div class="eyebrow">chapter one</div><h2>Look how far we've come</h2>
+  <p class="muted">A year of little moments, big feelings, laughter, lessons, and choosing each other. And this is only the beginning.</p>
+  <div class="countdown" id="countdown"><div class="timebox"><b>♡</b><span>together</span></div></div>
+  <p class="muted" id="countLabel">Counting every moment with you.</p>
+ </section>
+ <section class="section" id="memories">
+  <div class="center"><div class="eyebrow">chapter two</div><h2>Our little memories</h2><p class="muted">Add your favorite photos and give each one a caption.</p></div>
+  <div class="grid" id="gallery">
+   <div class="polaroid" style="--r:-2deg"><div class="photo">♡</div><div class="caption">Our favorite moment</div></div>
+   <div class="polaroid" style="--r:2deg"><div class="photo">🌷</div><div class="caption">A memory to keep</div></div>
+   <div class="polaroid" style="--r:-1deg"><div class="photo">🧸</div><div class="caption">My favorite person</div></div>
+  </div>
+  <div class="upload-row"><label class="btn light" for="photoUpload">＋ Add our photos</label><input id="photoUpload" type="file" accept="image/*" multiple></div>
+ </section>
+ <section class="section" id="letter">
+  <div class="center"><div class="eyebrow">chapter three</div><h2>A letter for you</h2><p class="muted">A few words from my heart.</p></div>
+  <div class="letter" id="loveLetter">To my Baby Debbie,
+
+Happy first anniversary, my love! Thank you for being part of my days, for every laugh, every conversation, and every little moment that became a memory I want to keep.
+
+I may not always find the perfect words, but I hope you never doubt how much you mean to me. You make ordinary days feel special, and I am grateful that I get to share this journey with you.
+
+Here's to more memories, more adventures, more silly moments, and more years of choosing each other. No matter what comes our way, I hope we keep growing together.
+
+I love you, always. ♡
+
+Forever yours.</div>
+  <p class="center muted" style="font-family:'Playfair Display';font-size:20px">With all my love, ♡</p>
+ </section>
+ <section class="section" id="reasons">
+  <div class="center"><div class="eyebrow">chapter four</div><h2>Little reasons why I love you</h2><p class="muted">Tap each heart to reveal a reason. ♡</p></div>
+  <div class="reason-grid" id="reasonsGrid"></div>
+ </section>
+ <section class="section" id="song">
+  <div class="center"><div class="eyebrow">chapter five</div><h2>Our song</h2><p class="muted">A little soundtrack for our love story.</p></div>
+  <div class="songbox"><div class="disc" id="disc">♡</div><div><b id="songTitle">A song for us</b><p class="muted" style="margin:5px 0 12px;font-size:12px">Add an audio file from your device to play it here.</p><label class="btn light" for="audioUpload">Choose song ♫</label><input id="audioUpload" type="file" accept="audio/*" hidden><audio id="audio" controls style="display:block;margin-top:12px;max-width:230px"></audio></div></div>
+ </section>
+ <section class="section center">
+  <div class="eyebrow">one last thing</div><h2>My favorite place is with you.</h2>
+  <p class="muted">Thank you for being my person, Baby Debbie. If I could choose again, I'd still choose you — in every lifetime, in every version of our story.</p>
+  <div style="font-size:36px;margin:15px">♡ ∞ ♡</div><h3 style="color:#b65c81">I love you endlessly.</h3>
+  <button class="btn" id="surpriseBtn">Open one last surprise ♡</button><p id="surpriseText" class="muted hidden">You are my today, my tomorrow, and my always. Happy anniversary, my love! 💗</p>
+ </section>
+ <footer class="footer">Made with love, just for you · 12.12.2026 ♡</footer>
+</main>
+<script>
+const PASSCODE = "12122025";
+document.getElementById('unlockForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ if(document.getElementById('passcode').value===PASSCODE){
+  document.getElementById('lock').classList.add('hidden');
+  document.getElementById('site').classList.remove('hidden');
+  window.scrollTo(0,0); hearts();
+ }else{document.getElementById('error').textContent="Oops, that's not our secret code. Try again, love. ♡";}
+});
+const reasons=[
+ "Your smile makes my day brighter.","You make me feel loved and appreciated.","I can be myself around you.","You make ordinary moments special.","Your little habits make me smile.","You are my favorite notification.","You make me laugh even on hard days.","I love the way you care.","Every memory with you is precious."
+];
+const rg=document.getElementById('reasonsGrid');
+reasons.forEach((r,i)=>{const d=document.createElement('button');d.className='reason';d.innerHTML='<span class="heart">♡</span><small>tap to reveal</small>';d.addEventListener('click',()=>{d.innerHTML='<span class="heart">💗</span>'+r;d.style.background='#f9e2eb';});rg.appendChild(d)});
+document.getElementById('photoUpload').addEventListener('change',e=>{
+ const gallery=document.getElementById('gallery');
+ [...e.target.files].forEach(file=>{if(!file.type.startsWith('image/'))return;const url=URL.createObjectURL(file);const card=document.createElement('div');card.className='polaroid';card.style.setProperty('--r',(Math.random()*5-2.5)+'deg');const photo=document.createElement('div');photo.className='photo';const img=document.createElement('img');img.src=url;img.alt='Our memory';photo.appendChild(img);const cap=document.createElement('div');cap.className='caption';cap.textContent=file.name.replace(/\.[^.]+$/,'');card.append(photo,cap);gallery.appendChild(card)});
+});
+const audio=document.getElementById('audio'),disc=document.getElementById('disc');
+document.getElementById('audioUpload').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;audio.src=URL.createObjectURL(f);document.getElementById('songTitle').textContent=f.name.replace(/\.[^.]+$/,'');audio.play().catch(()=>{});});
+audio.addEventListener('play',()=>disc.classList.add('playing'));audio.addEventListener('pause',()=>disc.classList.remove('playing'));
+document.getElementById('surpriseBtn').addEventListener('click',()=>{document.getElementById('surpriseText').classList.remove('hidden');hearts();});
+function hearts(){for(let i=0;i<18;i++){const h=document.createElement('div');h.className='heart-float';h.textContent=['♡','💗','💕','✿'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.animationDelay=Math.random()*2+'s';h.style.fontSize=(16+Math.random()*20)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),6500)}}
+function countdown(){
+ const target=new Date('2026-12-12T00:00:00');
+ const now=new Date();let diff=target-now;
+ const label=document.getElementById('countLabel'),box=document.getElementById('countdown');
+ if(diff<=0){box.innerHTML='<div class="timebox"><b>1</b><span>beautiful year</span></div>';label.textContent='Today is our anniversary. Happy 1st anniversary! ♡';return}
+ const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),mins=Math.floor(diff%3600000/60000);
+ box.innerHTML=`<div class="timebox"><b>${days}</b><span>days</span></div><div class="timebox"><b>${hours}</b><span>hours</span></div><div class="timebox"><b>${mins}</b><span>minutes</span></div>`;
+ label.textContent='Until our special day ♡';
+}
+countdown();setInterval(countdown,60000);
+</script>
+</body></html>
